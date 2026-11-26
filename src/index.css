@@ -1501,6 +1501,15 @@ a {
   color: var(--red-light);
 }
 
+.programme-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
 .programme-link {
   display: inline-flex;
 
@@ -1517,6 +1526,10 @@ a {
   letter-spacing: 0.05em;
 
   transition: color var(--transition);
+}
+
+.programme-link-register {
+  color: var(--red);
 }
 
 .programme-link:hover {
@@ -1704,8 +1717,9 @@ a {
 
 .contact-details {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .contact-details-three {
@@ -1741,6 +1755,12 @@ a {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.contact-detail-card:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
 }
 
 .contact-detail-card > svg {

@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
+import logo from '../../assets/logo.jpg';
 
 const GREETINGS = [
   { word: 'Welcome',   lang: 'English' },
@@ -29,6 +30,13 @@ const IntroScreen = ({ onComplete }) => {
     if (sessionStorage.getItem('scicom_intro_done')) {
       onComplete();
       return;
+    }
+
+    // Preload and decode logo while greetings play so it reveals without lag
+    const preloadImg = new Image();
+    preloadImg.src = logo;
+    if (typeof preloadImg.decode === 'function') {
+      preloadImg.decode().catch(() => {});
     }
 
     const tl = gsap.timeline({
@@ -88,7 +96,7 @@ const IntroScreen = ({ onComplete }) => {
       </div>
 
       <div className="intro-logo-wrap" ref={logoWrap} style={{ position: 'absolute' }}>
-        <img src="/src/assets/logo.jpg" alt="Sci-Com Academy" />
+        <img src={logo} alt="Sci-Com Academy" loading="eager" decoding="sync" />
         <div className="intro-logo-name">
           Sci-Com <span>ACADEMY</span>
         </div>
