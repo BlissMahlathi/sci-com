@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   RiArrowRightLine,
-  RiMailLine,
 } from 'react-icons/ri';
 import { Badge } from '../ui/badge';
 import SectionHeader from '../shared/SectionHeader';
@@ -52,11 +50,11 @@ const Programmes = () => {
         <div className="programmes-grid">
           {PROGRAMMES.map(({ id, icon:Icon, title, desc, details, price, examBadge }) => {
             const academyEmail = contactInfo[1]?.Email || 'ScicomAcademy1@gmail.com';
-            const enquirySubject = `Course Enquiry: ${title}`;
+            const enquirySubject = `Enquiry on ${title}`;
             const enquiryBody = [
-              `Hello Sci-Com Academy,`,
+              'Hello Sci-Com Academy Team,',
               '',
-              `I would like to enquire about the ${title} programme (${details.join(' • ')}).`,
+              `I would like to learn more and enquire about the ${title} course (${details.join(' • ')}).`,
               '',
               'Name:',
               'Phone Number:',
@@ -86,24 +84,14 @@ const Programmes = () => {
                 </div>
 
                 {price && <div className="programme-price">{price}</div>}
-                <div className="programme-actions">
-                  <a
-                    href={mailtoUrl}
-                    className="programme-link"
-                    id={`programme-enquire-${id}`}
-                    aria-label={`Enquire about ${title} via email`}
-                  >
-                    <RiMailLine aria-hidden="true" /> Enquire via Email
-                  </a>
-                  <Link
-                    to="/apply"
-                    className="programme-link programme-link-register"
-                    id={`programme-register-${id}`}
-                    aria-label={`Register for ${title}`}
-                  >
-                    Register <RiArrowRightLine aria-hidden="true" />
-                  </Link>
-                </div>
+                <a
+                  href={mailtoUrl}
+                  className="programme-link"
+                  id={`programme-learn-more-${id}`}
+                  aria-label={`Learn more about ${title} via email`}
+                >
+                  Learn More <RiArrowRightLine aria-hidden="true" />
+                </a>
               </div>
             );
           })}
