@@ -69,7 +69,7 @@ const Programmes = () => {
                 ))}
               </div>
 
-              <div className="programme-price">{price}</div>
+              {price && <div className="programme-price">{price}</div>}
               <Link to="/programmes" className="programme-link" aria-label={`Learn more about ${title}`}>
                 Learn More <RiArrowRightLine />
               </Link>

@@ -3,7 +3,6 @@ import {
   RiArrowRightLine,
   RiPhoneLine,
   RiMailLine,
-  RiWhatsappLine,
 } from 'react-icons/ri';
 import PageHero from '../components/shared/PageHero';
 import { contactInfo , bankInfo} from '../contents/index';
@@ -24,22 +23,7 @@ const ContactPage = () => (
           <h2>Ask about SCO, Rock Mechanics Paper 1, mentorship, dates, fees or the right preparation path for you.</h2>
         </div>
 
-        <div className="contact-details contact-details-three">
-          <a
-            className="contact-detail-card contact-whatsapp-card"
-            href="https://wa.me/27762861868?text=Hello%20Sci-Com%20Academy%2C%20I%20would%20like%20to%20ask%20about%20your%20training."
-            target="_blank"
-            rel="noopener noreferrer"
-            id="contact-whatsapp"
-          >
-            <RiWhatsappLine aria-hidden="true" />
-            <div>
-              <p>WhatsApp</p>
-              <strong>+27 76 286 1868</strong>
-              <span>Message the academy directly on WhatsApp.</span>
-            </div>
-          </a>
-
+        <div className="contact-details">
           <a className="contact-detail-card" href="tel:+27762861868" id="contact-phone">
             <RiPhoneLine aria-hidden="true" />
             <div>

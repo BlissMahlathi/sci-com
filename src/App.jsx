@@ -13,8 +13,8 @@ import ContactPage   from './pages/ContactPage';
 import GalleryPage   from './pages/GalleryPage';
 import TeamPage      from './pages/TeamPage';
 import ApplyPage     from './pages/ApplyPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import NotFound      from './pages/NotFound';
-import WhatsAppButton from './components/shared/WhatsAppButton';
 
 
 const App = () => {
@@ -43,10 +43,10 @@ const App = () => {
           <Route path="/gallery"     element={<GalleryPage />} />
           <Route path="/team"        element={<TeamPage />} />
           <Route path="/apply"       element={<ApplyPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="*"            element={<NotFound />} />
         </Routes>
         <Footer />
-        <WhatsAppButton />
       </div>
     </>
   );

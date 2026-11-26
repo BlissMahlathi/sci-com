@@ -110,10 +110,18 @@ const Footer = () => (
       {/* Bottom bar */}
       <div className="footer-bottom">
         <p>© 2026 Sci-Com Academy. All rights reserved.</p>
-        <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <RiMapPin2Line aria-hidden="true" style={{ color: 'var(--red)' }} />
-          Made in South Africa
-        </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+          <Link
+            to="/privacy-policy"
+            style={{ fontSize: '0.82rem', color: 'var(--muted)', textDecoration: 'underline' }}
+          >
+            POPIA &amp; Privacy Policy
+          </Link>
+          <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
+            <RiMapPin2Line aria-hidden="true" style={{ color: 'var(--red)' }} />
+            Made in South Africa
+          </p>
+        </div>
       </div>
     </div>
   </footer>

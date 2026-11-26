@@ -107,8 +107,7 @@ export const PROGRAMMES = [
     icon: RiStackLine,
     title: 'SCO',
     desc: 'Structured preparation for Strata Control Officer candidates through focused online classes, guided study and exam support.',
-    details: ['15 days online classes', '17 Aug – 4 Sep 2026'],
-    price: 'R5 000.00',
+    details: ['15 days online classes', 'For May & October Exams'],
     examBadge: true,
   },
   {
@@ -116,22 +115,21 @@ export const PROGRAMMES = [
     icon: RiCompassLine,
     title: 'RMC Paper 1',
     desc: 'Focused Rock Mechanics Paper 1 preparation and guided study for candidates who want a structured route to exam readiness.',
-    details: ['10 days online classes', '7 – 18 Sep 2026'],
-    price: 'R20 000.00',
+    details: ['10 days online classes', 'For May & October Exams'],
     examBadge: true,
   },
 ];
 
-export const STAT = [
+export const STATA = [
   {
     icon: RiGroupLine,
-    number: 500,
+    number: 100,
     suffix: '+',
     label: 'Learners Supported',
   },
   {
     icon: RiBookOpenLine,
-    number: 12,
+    number: 2,
     suffix: '+',
     label: 'Technical Topics',
   },
@@ -148,6 +146,9 @@ export const STAT = [
     label: 'Years Active',
   },
 ];
+import Godfrey_Monama from "../assets/Godfrey_Monama.jpeg";
+import Tshegofatso from "../assets/Tshegofatso_Rampendi.jpeg";
+import Fumani from "../assets/Fumani_Vukeya.jpeg";
 
 export const TEAM = [
   {
@@ -155,20 +156,20 @@ export const TEAM = [
     name: 'Godfrey Monama',
     title: 'Head Tutor',
     bio: 'BSc. Mining Engineering (Hons). SCO passed at first attempt. Passed RMC P1 and P2 with distinctions. Blasting certificate holder. Deep and shallow conventional mining experience. 5+ years tutoring experience.',
-    image: "",
+    image: Godfrey_Monama,
   },
   {
     id: 'fumani',
     name: 'Fumani Vukeya',
     title: 'Assistant Tutor',
-    bio: 'SCO theory passed at first attempt. SCO theory top student Oct 2024. BSc. Geohydrology/Geology (Hons). Surface geotechnical and conventional mining experience. SANIRE Symposium presenter 2026.',
-    image : "",
+    bio: 'SCO theory passed at first attempt. SCO theory top student Oct 2024. BSc. Geohydrology/Geology (Hons). Surface geotechnical and conventional mining experience.',
+    image: Fumani,
   },
   {
     id: 'tshego',
     name: 'Tshego Rampedi',
     title: 'Assistant Tutor',
     bio: 'SCO passed at first attempt. BSc. Mining Engineering (Hons). RMC Paper 1 top student May 2023. SANIRE Rockstar of Q3 2023. Massive mining and conventional mining experience.',
-    image : "",
+    image: Tshegofatso,
   },
 ];

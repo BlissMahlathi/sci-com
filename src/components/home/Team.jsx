@@ -45,15 +45,22 @@ const Team = () => {
         />
 
         <div className="team-grid">
-          {TEAM.map(({ id, name, title, bio }) => (
+          {TEAM.map(({ id, name, title, bio, image }) => (
             <div className="team-card" key={id} id={`team-${id}`}>
               <div className="team-avatar" aria-hidden="true">
-                <RiUserLine />
+                {image ? (
+                  <img
+                    src={image}
+                    alt={name}
+                    className="team-avatar-img"
+                  />
+                ) : (
+                  <RiUserLine />
+                )}
               </div>
               <h3 className="team-name">{name}</h3>
               <p className="team-title">{title}</p>
               <p className="team-bio">{bio}</p>
-              
             </div>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {STAT} from "../../contents/index"
+import {STATA} from "../../contents/index"
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,7 +11,7 @@ const StatsCounter = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      STAT.forEach((stat, i) => {
+      STATA.forEach((stat, i) => {
         const el = numberRefs.current[i];
         if (!el) return;
 
@@ -20,17 +20,15 @@ const StatsCounter = () => {
           start: 'top 85%',
           once: true,
           onEnter: () => {
-            gsap.fromTo(
-              { val: 0 },
-              {
-                val: stat.number,
-                duration: 2,
-                ease: 'power2.out',
-                onUpdate: function () {
-                  el.textContent = Math.round(this.targets()[0].val).toLocaleString() + stat.suffix;
-                },
-              }
-            );
+            const counter = { val: 0 };
+            gsap.to(counter, {
+              val: stat.number,
+              duration: 2,
+              ease: 'power2.out',
+              onUpdate: () => {
+                el.textContent = Math.round(counter.val).toLocaleString() + stat.suffix;
+              },
+            });
           },
         });
 
@@ -59,7 +57,7 @@ const StatsCounter = () => {
   return (
     <section className="stats-section" id="stats" ref={sectionRef} aria-label="Key statistics">
       <div className="stats-grid" role="list">
-        {STAT.map(({ icon:Icon, number, suffix, label }, i) => (
+        {STATA.map(({ icon:Icon, number, suffix, label }, i) => (
           <div className="stat-item" key={label} role="listitem">
             <div className="stat-icon">
               <Icon aria-hidden="true" />

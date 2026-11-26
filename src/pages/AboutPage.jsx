@@ -1,6 +1,5 @@
 import PageHero from '../components/shared/PageHero';
 import AboutSnippet from '../components/home/AboutSnippet';
-import Team from '../components/home/Team';
 
 const AboutPage = () => (
   <main>
@@ -10,7 +9,6 @@ const AboutPage = () => (
       subtitle="Professional learning with real industry context. We connect serious classroom preparation with the professional world learners are preparing to enter."
     />
     <AboutSnippet />
-    <Team />
   </main>
 );
 
