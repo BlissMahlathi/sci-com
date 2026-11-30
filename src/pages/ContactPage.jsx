@@ -3,6 +3,7 @@ import {
   RiArrowRightLine,
   RiPhoneLine,
   RiMailLine,
+  RiWhatsappLine,
 } from 'react-icons/ri';
 import PageHero from '../components/shared/PageHero';
 import { contactInfo , bankInfo} from '../contents/index';
@@ -11,7 +12,11 @@ import { contactInfo , bankInfo} from '../contents/index';
 const ContactPage = () => {
   const phoneNumber = contactInfo[0]?.PhoneNumber || '+27 76 286 1868';
   const emailAddress = contactInfo[1]?.Email || 'ScicomAcademy1@gmail.com';
+  const phoneDigits = phoneNumber.replace(/\D/g, '');
   const telHref = `tel:${phoneNumber.replace(/\s+/g, '')}`;
+  const whatsappHref = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+    'Hello Sci-Com Academy, I would like to ask about your training.'
+  )}`;
   const mailtoHref = `mailto:${emailAddress}?subject=${encodeURIComponent(
     'Course & Training Enquiry'
   )}&body=${encodeURIComponent(
@@ -33,7 +38,22 @@ const ContactPage = () => {
             <h2>Ask about SCO, Rock Mechanics Paper 1, mentorship, dates, fees or the right preparation path for you.</h2>
           </div>
 
-          <div className="contact-details">
+          <div className="contact-details contact-details-three">
+            <a
+              className="contact-detail-card contact-whatsapp-card"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="contact-whatsapp"
+            >
+              <RiWhatsappLine aria-hidden="true" />
+              <div>
+                <p>WhatsApp</p>
+                <strong>{phoneNumber}</strong>
+                <span>Message the academy directly on WhatsApp.</span>
+              </div>
+            </a>
+
             <a className="contact-detail-card" href={telHref} id="contact-phone">
               <RiPhoneLine aria-hidden="true" />
               <div>

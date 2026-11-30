@@ -51,7 +51,7 @@ const Hero = () => {
           </div>
   
           <h1 className="hero-title" ref={h1Ref}>
-            Engineering Knowledge.<br />
+            Rock Engineering Knowledge.<br />
             Safer <span className="highlight">Ground.</span><br />
             Stronger Careers.
           </h1>

@@ -15,6 +15,7 @@ import TeamPage      from './pages/TeamPage';
 import ApplyPage     from './pages/ApplyPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import NotFound      from './pages/NotFound';
+import WhatsAppButton from './components/shared/WhatsAppButton';
 
 
 const App = () => {
@@ -47,6 +48,7 @@ const App = () => {
           <Route path="*"            element={<NotFound />} />
         </Routes>
         <Footer />
+        <WhatsAppButton />
       </div>
     </>
   );
