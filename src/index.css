@@ -1,6 +1,5 @@
-@import "tailwindcss";
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
 
 /* =========================================================
@@ -1604,12 +1603,15 @@ a {
   margin-top: 2rem;
 }
 
-.apply-progress-item {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+.apply-progress-item,
+.apply-progress > button,
+.apply-progress > div {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
   width: 100%;
-  padding: 0.5rem 0.65rem;
+  padding: 0.6rem 0.75rem;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -1621,36 +1623,42 @@ a {
   transition: all var(--transition);
 }
 
-.apply-progress-item b {
-  display: grid;
-  width: 2.2rem;
-  height: 2.2rem;
-  place-items: center;
-  border: 1px solid var(--border-2);
+.apply-progress-item b,
+.apply-progress b {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  border: 1.5px solid var(--border-2);
   border-radius: 50%;
   font-weight: 700;
   font-size: 0.85rem;
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
   color: var(--muted);
   background: var(--surface);
   transition: all var(--transition);
 }
 
-.apply-progress-item span {
+.apply-progress-item span,
+.apply-progress span {
   font-weight: 600;
   color: inherit;
+  display: inline-block;
 }
 
-.apply-progress-item.active {
+.apply-progress-item.active,
+.apply-progress > .active {
   color: var(--white);
   background: rgba(192, 57, 43, 0.08);
   border-color: rgba(192, 57, 43, 0.25);
 }
 
-.apply-progress-item.active b {
-  color: #fff;
-  background: var(--red);
-  border-color: var(--red);
+.apply-progress-item.active b,
+.apply-progress > .active b {
+  color: #fff !important;
+  background: var(--red) !important;
+  border-color: var(--red) !important;
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.35);
 }
 
@@ -1666,6 +1674,11 @@ a {
 .apply-progress-item.clickable b {
   border-color: var(--red);
   color: var(--red);
+}
+
+.apply-progress-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .apply-smart-hint {
@@ -3020,6 +3033,25 @@ a {
   .apply-actions .btn-secondary,
   .apply-next {
     width: 100%;
+  }
+
+  .apply-submit-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-whatsapp,
+  .apply-submit-group .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-details-three {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-summary-card {
+    grid-template-columns: 1fr;
   }
 
   .programmes-grid {
