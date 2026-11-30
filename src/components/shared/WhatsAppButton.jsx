@@ -29,6 +29,7 @@ const QUICK_TOPICS = [
 const WhatsAppButton = () => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const defaultTopic = useMemo(() => {
     if (pathname.includes('mentorship')) return QUICK_TOPICS[2];
@@ -47,6 +48,18 @@ const WhatsAppButton = () => {
   const handleTopicSelect = (topic) => {
     setSelectedTopic(topic.id);
     setCustomMessage('');
+  };
+
+  const handleStartChat = (e) => {
+    if (isSending) {
+      e.preventDefault();
+      return;
+    }
+    setIsSending(true);
+    setTimeout(() => {
+      setOpen(false);
+      setIsSending(false);
+    }, 1200);
   };
 
   return (
@@ -103,11 +116,12 @@ const WhatsAppButton = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="whatsapp-popover-send"
-              onClick={() => setOpen(false)}
+              className={`whatsapp-popover-send ${isSending ? 'disabled' : ''}`}
+              onClick={handleStartChat}
+              aria-disabled={isSending}
             >
               <RiSendPlaneFill aria-hidden="true" />
-              Start WhatsApp Chat
+              {isSending ? 'Opening WhatsApp...' : 'Start WhatsApp Chat'}
             </a>
           </div>
         </div>

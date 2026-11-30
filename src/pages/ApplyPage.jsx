@@ -47,7 +47,11 @@ const INITIAL_FORM = {
 
 const ApplyPage = () => {
   const formRef = useRef(null);
+  const navigationTimeoutRef = useRef(null);
+  const submitTimeoutRef = useRef(null);
   const [step, setStep] = useState(1);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [form, setForm] = useState(() => {
     try {
@@ -113,26 +117,46 @@ const ApplyPage = () => {
     return errs;
   };
 
+  useEffect(() => {
+    return () => {
+      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+      if (submitTimeoutRef.current) clearTimeout(submitTimeoutRef.current);
+    };
+  }, []);
+
   const nextStep = () => {
+    if (isNavigating) return;
     const stepErrors = validateStep(step);
     if (Object.keys(stepErrors).length > 0) {
       setErrors(stepErrors);
       return;
     }
     setErrors({});
+    setIsNavigating(true);
     setStep((current) => Math.min(current + 1, 3));
+    navigationTimeoutRef.current = setTimeout(() => {
+      setIsNavigating(false);
+    }, 450);
   };
 
   const previousStep = () => {
+    if (isNavigating) return;
     setErrors({});
+    setIsNavigating(true);
     setStep((current) => Math.max(current - 1, 1));
+    navigationTimeoutRef.current = setTimeout(() => {
+      setIsNavigating(false);
+    }, 450);
   };
 
   const jumpToStep = (target) => {
-    if (target < step) {
-      setErrors({});
-      setStep(target);
-    }
+    if (isNavigating || target >= step) return;
+    setErrors({});
+    setIsNavigating(true);
+    setStep(target);
+    navigationTimeoutRef.current = setTimeout(() => {
+      setIsNavigating(false);
+    }, 450);
   };
 
   const buildApplicationMessage = () =>
@@ -158,12 +182,15 @@ const ApplyPage = () => {
 
   const handleDispatch = (channel, event) => {
     if (event) event.preventDefault();
+    if (isSubmitting) return;
+
     const stepErrors = validateStep(3);
     if (Object.keys(stepErrors).length > 0) {
       setErrors(stepErrors);
       return;
     }
 
+    setIsSubmitting(true);
     setDispatchChannel(channel);
     const message = buildApplicationMessage();
 
@@ -176,6 +203,11 @@ const ApplyPage = () => {
       const subject = `Application enquiry: ${form.programme} - ${form.name.trim()}`;
       window.location.href = `mailto:${academyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     }
+
+    // Cooldown prevents spam clicking while allowing user to retry after 2.5s if needed
+    submitTimeoutRef.current = setTimeout(() => {
+      setIsSubmitting(false);
+    }, 2500);
   };
 
   const selectedProgrammeMeta = PROGRAMME_DETAILS[form.programme];
@@ -211,7 +243,7 @@ const ApplyPage = () => {
                       key={num}
                       onClick={() => jumpToStep(num)}
                       className={`apply-progress-item ${isActive || isDone ? 'active' : ''} ${isDone ? 'clickable' : ''}`}
-                      disabled={num > step}
+                      disabled={num > step || isNavigating}
                     >
                       <b>{isDone ? <RiCheckLine aria-hidden="true" /> : num}</b>
                       <span>{label}</span>
@@ -253,7 +285,7 @@ const ApplyPage = () => {
                       name="name"
                       value={form.name}
                       onChange={updateField}
-                      placeholder="e.g. Sipho Ndlovu"
+                      placeholder="e.g. Fumani Vukeya"
                       autoComplete="name"
                       aria-invalid={Boolean(errors.name)}
                       style={errors.name ? { borderColor: 'var(--red)' } : {}}
@@ -311,7 +343,12 @@ const ApplyPage = () => {
                     </div>
                   </div>
 
-                  <button type="button" className="btn-primary apply-next" onClick={nextStep}>
+                  <button
+                    type="button"
+                    className="btn-primary apply-next"
+                    onClick={nextStep}
+                    disabled={isNavigating}
+                  >
                     Continue <RiArrowRightLine aria-hidden="true" />
                   </button>
                 </div>
@@ -373,10 +410,20 @@ const ApplyPage = () => {
                   </div>
 
                   <div className="apply-actions">
-                    <button type="button" className="btn-secondary" onClick={previousStep}>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={previousStep}
+                      disabled={isNavigating}
+                    >
                       <RiArrowLeftLine aria-hidden="true" /> Back
                     </button>
-                    <button type="button" className="btn-primary" onClick={nextStep}>
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      onClick={nextStep}
+                      disabled={isNavigating}
+                    >
                       Continue <RiArrowRightLine aria-hidden="true" />
                     </button>
                   </div>
@@ -474,7 +521,12 @@ const ApplyPage = () => {
                   )}
 
                   <div className="apply-actions apply-actions-submit">
-                    <button type="button" className="btn-secondary" onClick={previousStep}>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={previousStep}
+                      disabled={isNavigating || isSubmitting}
+                    >
                       <RiArrowLeftLine aria-hidden="true" /> Back
                     </button>
                     <div className="apply-submit-group">
@@ -483,11 +535,19 @@ const ApplyPage = () => {
                         className="btn-whatsapp"
                         id="application-whatsapp-btn"
                         onClick={() => handleDispatch('whatsapp')}
+                        disabled={isSubmitting}
                       >
-                        <RiWhatsappLine aria-hidden="true" /> Send via WhatsApp
+                        <RiWhatsappLine aria-hidden="true" />{' '}
+                        {isSubmitting && dispatchChannel === 'whatsapp' ? 'Opening WhatsApp...' : 'Send via WhatsApp'}
                       </button>
-                      <button type="submit" className="btn-primary" id="application-submit-btn">
-                        <RiSendPlaneLine aria-hidden="true" /> Send via Email
+                      <button
+                        type="submit"
+                        className="btn-primary"
+                        id="application-submit-btn"
+                        disabled={isSubmitting}
+                      >
+                        <RiSendPlaneLine aria-hidden="true" />{' '}
+                        {isSubmitting && dispatchChannel === 'email' ? 'Opening Email...' : 'Send via Email'}
                       </button>
                     </div>
                   </div>
