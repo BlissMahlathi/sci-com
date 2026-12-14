@@ -23,7 +23,7 @@ export const contactInfo = [{
   "icon": Phone,
 
 },{
-    "Email": "ScicomAcademy1@gmail.com",
+    "Email": "info@scicomacademy.co.za",
     "icon" : MdEmail
 }]
 export const bankInfo = {
